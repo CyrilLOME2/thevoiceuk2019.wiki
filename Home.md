@@ -14,3 +14,20 @@ Afin de pouvoir laisser travailler plusieurs développeurs ensemble sur le site,
   *  Ajouter sa clé SSH à SourceTree dans ```Outils > Ajouter une clé SSH``` et naviguer jusqu'à l'emplacement de votre toute nouvelle clé SSH, puis sélectionner le fichier de clé publique de votre clé SSH (celui avec l'extension ```.pub```).
   *  Il va sûrement falloir redémarrer SourceTree. Le faire au cas-où.
   *  Cliquer sur ```Clone``` et ajouter dans le champs 'Source \ URL' l'URL SSH du projet : ```git@github.com:CyrilLOME2/thevoiceuk2019.git``` trouvable à l'accueil du projet sur GitHub si elle a changé. Choisir le dossier local où vous voulez créer votre repository de projet en local sur votre ordinateur. Normalement, le dépôt distant a été identifié et le bouton 'Cloner' est disponible, cliquer dessus pour terminer la création du dépôt local. En cas de problème, redémarrer SourceTree (le logiciel possède juste quelques bugs pour cette fonctionnalité et est assez capricieux, mais pour le reste, est vraiment utile et ergonomique pour l'utilisation qu'on en ferra)
+
+## Règles de bonnes pratiques du Développeur
+
+**1. Tu feras attention à la branche master et à la version de production.**
+On ne fait pas mumuse avec ces deux truc là, sinon on casse le site.
+
+**2. Tu feras de merge-request et des revues de code.**
+Même seul s'il n'y a pas d'autre développeur pour faire une revue de code, on relit bien avant de merger une feature à develop et encore plus un release ou une hotfix à master.
+
+**3. Tu documenteras ton code.**
+Le code doit être compréhensible par tout autre développeur.
+
+**4. Tu écriras des tests et tu les feras tourner régulièrement.**
+On n'a pas fini une fonctionnalité s'il n'y a pas de tests associés. Sans test, on part à la dérive.
+
+**5. [DRY] "Don't Repeat Yourself" (copyright Andrew Pinkham)**
+Si vous devez faire copier-coller d'une parcelle de code pour un développement, c'est que le code nécessite un refactoring : créer un méthode qui fait la fonction et appelez là au deux endroits (et pour aller plus loin, ne pas hésiter à faire des classes abstraites, des mixins et des widgets).
